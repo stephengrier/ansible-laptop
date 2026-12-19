@@ -1,0 +1,22 @@
+# Managed by Ansible - do not edit manually
+{% for alias in item.value.aliases | default([]) %}
+alias {{ alias }}
+{% endfor %}
+{% for module in item.value.blacklists | default([]) %}
+blacklist {{ module }}
+{% endfor %}
+{% for module, opts in (item.value.options | default({})).items() %}
+options {{ module }} {{ opts }}
+{% endfor %}
+{% for rule in item.value.install | default([]) %}
+install {{ rule }}
+{% endfor %}
+{% for rule in item.value.remove | default([]) %}
+remove {{ rule }}
+{% endfor %}
+{% for rule in item.value.softdeps | default([]) %}
+softdep {{ rule }}
+{% endfor %}
+{% for line in item.value.raw_lines | default([]) %}
+{{ line }}
+{% endfor %}

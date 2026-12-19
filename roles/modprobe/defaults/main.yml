@@ -1,0 +1,25 @@
+---
+modprobe_dir: /etc/modprobe.d
+
+# Set to true to rebuild the initramfs after any config file change.
+# Useful when blacklisting modules or setting options read during early boot.
+modprobe_rebuild_initramfs: false
+
+# Dictionary mapping config name (without .conf) to its directives.
+modprobe_configs: {}
+# Example:
+# modprobe_configs:
+#   blacklist-nouveau:
+#     state: present
+#     blacklists:
+#       - nouveau
+#     options:
+#       nouveau: "modeset=0"
+#     install:
+#       - "nouveau /bin/false"
+#     aliases:
+#       - "net-pf-31 off"
+#     softdeps:
+#       - "foo pre: bar post: baz"
+#     raw_lines:
+#       - "# Custom directive"

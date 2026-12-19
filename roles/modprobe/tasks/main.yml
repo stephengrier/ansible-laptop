@@ -1,0 +1,34 @@
+---
+- name: "Ensure {{ modprobe_dir }} directory exists"
+  become: true
+  ansible.builtin.file:
+    path: "{{ modprobe_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Write managed modprobe configuration files
+  become: true
+  ansible.builtin.template:
+    src: modprobe.conf.j2
+    dest: "{{ modprobe_dir }}/{{ item.key }}.conf"
+    owner: root
+    group: root
+    mode: "0644"
+  loop: "{{ modprobe_configs | dict2items }}"
+  loop_control:
+    label: "{{ item.key }}.conf"
+  when: (item.value.state | default('present')) == 'present'
+  notify: Rebuild initramfs
+
+- name: Remove absent modprobe configuration files
+  become: true
+  ansible.builtin.file:
+    path: "{{ modprobe_dir }}/{{ item.key }}.conf"
+    state: absent
+  loop: "{{ modprobe_configs | dict2items }}"
+  loop_control:
+    label: "{{ item.key }}.conf"
+  when: (item.value.state | default('present')) == 'absent'
+  notify: Rebuild initramfs

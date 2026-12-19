@@ -1,0 +1,11 @@
+---
+- name: Rebuild initramfs
+  become: true
+  ansible.builtin.command: "{{ _modprobe_initramfs_cmd }}"
+  vars:
+    _modprobe_initramfs_cmd: >-
+      {{ 'update-initramfs -u' if ansible_os_family == 'Debian' else 'dracut --force' }}
+  when:
+    - modprobe_rebuild_initramfs | bool
+    - ansible_os_family in ['Debian', 'RedHat', 'Suse']
+  changed_when: true
