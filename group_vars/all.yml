@@ -33,3 +33,11 @@ bios_settings:
     value: "Enable"
 
 bluez_autoenable: false
+
+modprobe_rebuild_initramfs: true
+modprobe_configs:
+  snd-intel-dspcfg:
+    options:
+      snd_intel_dspcfg: 'dsp_driver=1'
+    blacklists:
+      - snd_soc_avs
